@@ -10,13 +10,13 @@ Memory.settings = {
   showTaskList: false,      // print scheduled tasks periodically
   energyLogs: false,        // enable energy request & demand logging
   showLayoutOverlay: false, // draw planned structures
-  showSpawnQueueHud: false, // display left-side spawn queue panel
+  showSpawnQueueHud: true,  // display left-side spawn queue panel
   debugHiveGaze: false,     // verbose scout & hiveGaze logging
   pauseBot: false,         // stop main loop when true
 };
 ```
 
-`enableVisuals` toggles the heads-up display drawn by `hudManager`. Set `showTaskList` to `true` to print scheduled jobs every 50 ticks. `energyLogs` controls debug output from `manager.energyRequests` and `manager.hivemind.demand`. Flip `pauseBot` to `true` when you need the main loop to stay idle while you run manual tests; set it back to `false` to resume automation.
+`enableVisuals` toggles the heads-up display drawn by `hudManager`. Set `showTaskList` to `true` to print scheduled jobs every 50 ticks. `showSpawnQueueHud` is enabled by default so that the spawn queue and task boards are always visible. `energyLogs` controls debug output from `manager.energyRequests` and `manager.hivemind.demand`. Flip `pauseBot` to `true` when you need the main loop to stay idle while you run manual tests; set it back to `false` to resume automation.
 
 ## Console helpers
 

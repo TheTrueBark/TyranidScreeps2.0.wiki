@@ -25,12 +25,10 @@ Haulers remain governed by the energy demand module.
    at least 500 energy, then dropped energy or harvest if needed. When no build
    or emergency repair task is available they upgrade the controller as a
    fallback.
-- **Haulers** – Deliver energy to structures and containers. Once a hauler
-  deposits into a container it will never withdraw from that same container,
-  preventing pointless pickup loops.
-  Haulers also relocate to an open tile near the spawn after depositing when
-  the drop location is within the restricted area so they never idle on those
-  reserved spots.
+- **Haulers** – Deliver energy to structures and containers. They compute a pickup route that fills their carry in the fewest Traveler steps, cache the plan, and only re-evaluate when a pickup fails.
+  Each waypoint reserves the expected energy so parallel haulers do not double-book the same pile, and the Traveler room callback blocks spawn aprons and mining tiles unless the creep is actively delivering to a spawn.
+  After unloading they relocate to a dedicated idle slot outside the restricted ring so the spawn apron stays clear.
+- **Scouts** – Traverse rooms up to two hops from the colony, logging sources, structures, exits, and hostile presence into memory while respecting the shared obstacle matrix for spawn aprons and mining tiles.
 - **Base Distributor** – Small courier active once storage is built. Pulls energy
   only from storage and keeps spawns, extensions and towers supplied.
 - **Remote Miners** – Travel to pre-assigned coordinates in remote rooms and

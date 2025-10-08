@@ -55,7 +55,13 @@ its queue is empty.
   `totals.demand` reflects the true workload. Hauler spawns are throttled to
   avoid spam. The module migrates legacy flat layouts automatically. It only
   runs when flagged by a completed delivery but maintains these totals every
-  tick so other systems can react without recalculating.
+  tick so other systems can react without recalculating. Energy requests now
+  maintain a dedicated `Memory.energyDelivery` entry that tracks free capacity,
+  reserved hauling commitments, and outstanding demand per structure. Spawns
+  raise requests the moment they have free capacity, haulers reserve the exact
+  amount they intend to deliver, and reservations are released if a pickup
+  comes up short, once a delivery completes, or when a creep dies. This keeps
+  the spawn supplied before extensions or controller containers receive energy.
   Modules can be added later for building, defense or expansion logic.
   The HiveMind also orders basic infrastructure:
   - Containers are planned as soon as the room is claimed (RCL1).
