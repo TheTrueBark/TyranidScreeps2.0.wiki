@@ -1,4 +1,4 @@
-﻿# ðŸ£ Spawn Queue
+﻿# Spawn Queue
 
 The spawn queue decouples creep requests from immediate spawning. Managers or HTM tasks push requests and each spawn processes its own queue.
 
